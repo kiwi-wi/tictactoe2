@@ -198,7 +198,7 @@
                 statusText.textContent = 'C\'est à toi (' + playerSide + ')';
             } else {
                 statusBar.classList.add('status-' + currentPlayer.toLowerCase());
-                statusText.textContent = 'L\'ordinateur réfléchit…';
+                statusText.textContent = 'L\'ordinateur (' + currentPlayer + ') réfléchit…';
             }
         } else {
             statusBar.classList.add('status-' + currentPlayer.toLowerCase());
@@ -324,7 +324,7 @@
         if (winMove !== -1) return winMove;
 
         // 2. L'adversaire va-t-il gagner ? Bloquer.
-        var opponent = currentPlayer;
+        var opponent = playerSide;
         var blockMove = findWinningMove(opponent);
         if (blockMove !== -1) return blockMove;
 
@@ -438,6 +438,15 @@
         });
 
         updateStatus();
+
+        // En PvE, si l'IA commence, jouer immédiatement
+        if (mode === 'pve' && currentPlayer === computerSide) {
+            disableBoard();
+            setTimeout(function () {
+                if (!gameActive) return;
+                computerPlay();
+            }, 400);
+        }
     }
 
     // ---- Réinitialiser les scores ----
