@@ -42,6 +42,7 @@
     const labelOEl = document.getElementById('labelO');
     const modeSelector = document.getElementById('modeSelector');
     const sideSelector = document.getElementById('sideSelector');
+    const sideLabel = document.getElementById('sideLabel');
     const difficultySelector = document.getElementById('difficultySelector');
     const btnRestart = document.getElementById('btnRestart');
     const btnResetScores = document.getElementById('btnResetScores');
@@ -186,6 +187,13 @@
         });
     }
 
+    // ---- Réactiver le plateau ----
+    function enableBoard() {
+        cells.forEach(function (cell) {
+            cell.classList.remove('disabled');
+        });
+    }
+
     // ---- Mettre à jour le bandeau de statut ----
     function updateStatus() {
         if (!gameActive) return;
@@ -202,10 +210,10 @@
             }
         } else {
             statusBar.classList.add('status-' + currentPlayer.toLowerCase());
-            if (playerSide === PLAYER_X) {
-                statusText.textContent = 'C\'est au tour de ' + currentPlayer + '  —  Tu joues X';
+            if (currentPlayer === PLAYER_X) {
+                statusText.textContent = 'C\'est au tour de ' + currentPlayer + '  —  Joueur X';
             } else {
-                statusText.textContent = 'C\'est au tour de ' + currentPlayer + '  —  Tu joues O';
+                statusText.textContent = 'C\'est au tour de ' + currentPlayer + '  —  Joueur O';
             }
         }
     }
@@ -251,7 +259,7 @@
         });
 
         // Afficher/masquer les sélecteurs
-        sideSelector.hidden = false; // toujours visible
+        sideSelector.hidden = mode !== 'pve';
         difficultySelector.hidden = mode !== 'pve';
 
         // Reset du côté par défaut
@@ -331,7 +339,7 @@
         if (winMove !== -1) return winMove;
 
         // 2. L'adversaire va-t-il gagner ? Bloquer.
-        var opponent = playerSide;
+        var opponent = computerSide === PLAYER_X ? PLAYER_O : PLAYER_X;
         var blockMove = findWinningMove(opponent);
         if (blockMove !== -1) return blockMove;
 
@@ -365,7 +373,8 @@
     function minimax(boardState, depth, isMaximizing, alpha, beta) {
         // Vérifier les états terminaux
         if (checkWinFor(boardState, computerSide)) return 10 - depth;
-        if (checkWinFor(boardState, currentPlayer)) return depth - 10;
+        var opponentSide = computerSide === PLAYER_X ? PLAYER_O : PLAYER_X;
+        if (checkWinFor(boardState, opponentSide)) return depth - 10;
         if (boardState.every(function (cell) { return cell !== EMPTY; })) return 0;
 
         if (isMaximizing) {
@@ -385,7 +394,7 @@
             var minEval = Infinity;
             for (var i = 0; i < 9; i++) {
                 if (boardState[i] === EMPTY) {
-                    boardState[i] = currentPlayer;
+                    boardState[i] = opponentSide;
                     var eval_ = minimax(boardState, depth + 1, true, alpha, beta);
                     boardState[i] = EMPTY;
                     minEval = Math.min(minEval, eval_);
@@ -448,10 +457,11 @@
 
         // En PvE, si l'IA commence, jouer immédiatement
         if (mode === 'pve' && currentPlayer === computerSide) {
-            disableBoard();
             setTimeout(function () {
                 if (!gameActive) return;
+                disableBoard();
                 computerPlay();
+                enableBoard();
             }, 400);
         }
     }
