@@ -202,7 +202,11 @@
             }
         } else {
             statusBar.classList.add('status-' + currentPlayer.toLowerCase());
-            statusText.textContent = 'C\'est au tour de ' + currentPlayer;
+            if (playerSide === PLAYER_X) {
+                statusText.textContent = 'C\'est au tour de ' + currentPlayer + '  —  Tu joues X';
+            } else {
+                statusText.textContent = 'C\'est au tour de ' + currentPlayer + '  —  Tu joues O';
+            }
         }
     }
 
