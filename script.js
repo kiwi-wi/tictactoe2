@@ -247,7 +247,7 @@
         });
 
         // Afficher/masquer les sélecteurs
-        sideSelector.hidden = mode !== 'pve';
+        sideSelector.hidden = false; // toujours visible
         difficultySelector.hidden = mode !== 'pve';
 
         // Reset du côté par défaut
@@ -257,11 +257,14 @@
             btn.classList.toggle('active', btn.dataset.side === PLAYER_X);
         });
 
+        // Adapter le libellé selon le mode
+        sideLabel.textContent = mode === 'pve' ? 'Tu joues avec :' : 'Joueur 1 joue avec :';
+
         updateLabels();
         restartGame();
     }
 
-    // ---- Choisir son côté (PvE) ----
+    // ---- Choisir son côté (PvE et PvP) ----
     function setPlayerSide(side) {
         playerSide = side;
         computerSide = side === PLAYER_X ? PLAYER_O : PLAYER_X;
