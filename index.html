@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morpion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <h1 class="title">Morpion</h1>
+            <p class="subtitle">Tic-Tac-Toe</p>
+        </header>
+
+        <!-- Choix du mode de jeu -->
+        <section class="mode-selector" id="modeSelector">
+            <div class="mode-tabs">
+                <button class="mode-tab active" data-mode="pvp" aria-pressed="true">
+                    Joueur vs Joueur
+                </button>
+                <button class="mode-tab" data-mode="pve" aria-pressed="false">
+                    Joueur vs Ordinateur
+                </button>
+            </div>
+
+            <!-- Choix du côté (PvE uniquement) -->
+            <div class="side-selector" id="sideSelector" hidden>
+                <span class="side-label">Tu joues avec :</span>
+                <div class="side-buttons">
+                    <button class="side-btn active" data-side="X">X</button>
+                    <button class="side-btn" data-side="O">O</button>
+                </div>
+            </div>
+
+            <!-- Choix de la difficulté (PvE uniquement) -->
+            <div class="difficulty-selector" id="difficultySelector" hidden>
+                <span class="diff-label">Difficulté :</span>
+                <div class="diff-buttons">
+                    <button class="diff-btn" data-diff="easy">Facile</button>
+                    <button class="diff-btn active" data-diff="medium">Moyen</button>
+                    <button class="diff-btn" data-diff="hard">Difficile</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Compteur de scores -->
+        <section class="scoreboard" id="scoreboard">
+            <div class="score-card score-x">
+                <span class="score-symbol">X</span>
+                <span class="score-value" id="scoreX">0</span>
+                <span class="score-label" id="labelX">Joueur X</span>
+            </div>
+            <div class="score-card score-draw">
+                <span class="score-symbol">-</span>
+                <span class="score-value" id="scoreDraw">0</span>
+                <span class="score-label">Nuls</span>
+            </div>
+            <div class="score-card score-o">
+                <span class="score-symbol">O</span>
+                <span class="score-value" id="scoreO">0</span>
+                <span class="score-label" id="labelO">Joueur O</span>
+            </div>
+        </section>
+
+        <!-- Bandeau de tour / résultat -->
+        <div class="status-bar" id="statusBar">
+            <span class="status-text" id="statusText">C'est au tour de X</span>
+        </div>
+
+        <!-- Plateau de jeu -->
+        <div class="board-container">
+            <div class="board" id="board" role="grid" aria-label="Plateau de jeu">
+                <div class="cell" data-index="0" role="gridcell" aria-label="Case 1"></div>
+                <div class="cell" data-index="1" role="gridcell" aria-label="Case 2"></div>
+                <div class="cell" data-index="2" role="gridcell" aria-label="Case 3"></div>
+                <div class="cell" data-index="3" role="gridcell" aria-label="Case 4"></div>
+                <div class="cell" data-index="4" role="gridcell" aria-label="Case 5"></div>
+                <div class="cell" data-index="5" role="gridcell" aria-label="Case 6"></div>
+                <div class="cell" data-index="6" role="gridcell" aria-label="Case 7"></div>
+                <div class="cell" data-index="7" role="gridcell" aria-label="Case 8"></div>
+                <div class="cell" data-index="8" role="gridcell" aria-label="Case 9"></div>
+            </div>
+        </div>
+
+        <!-- Boutons d'action -->
+        <div class="actions">
+            <button class="btn btn-primary" id="btnRestart">Nouvelle partie</button>
+            <button class="btn btn-secondary" id="btnResetScores">Réinitialiser les scores</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
